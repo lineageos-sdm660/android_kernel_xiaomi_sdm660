@@ -228,6 +228,9 @@ static irqreturn_t modem_wdog_bite_intr_handler(int irq, void *dev_id)
 	return IRQ_HANDLED;
 }
 
+#ifdef CONFIG_MACH_XIAOMI_CLOVER
+static unsigned int base_band_sda;
+#endif
 static int pil_subsys_init(struct modem_data *drv,
 					struct platform_device *pdev)
 {
@@ -276,6 +279,12 @@ static int pil_subsys_init(struct modem_data *drv,
 		ret = PTR_ERR(drv->subsys);
 		goto err_subsys;
 	}
+
+#ifdef CONFIG_MACH_XIAOMI_CLOVER
+	if (base_band_sda == 1) {
+		subsystem_set_fwname("modem", "modemnm");
+	}
+#endif
 
 	drv->ramdump_dev = create_ramdump_device("modem", &pdev->dev);
 	if (!drv->ramdump_dev) {
@@ -532,6 +541,19 @@ static struct platform_driver pil_mss_driver = {
 		.of_match_table = mss_match_table,
 	},
 };
+
+#ifdef CONFIG_MACH_XIAOMI_CLOVER
+static int get_base_band_name(char *s)
+{
+	if (!strncmp(s, "sda", 3)) {
+		base_band_sda = 1;
+	}
+
+	return 1;
+}
+
+__setup("androidboot.baseband=", get_base_band_name);
+#endif
 
 static int __init pil_mss_init(void)
 {
