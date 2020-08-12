@@ -1402,6 +1402,8 @@ config TOUCHSCREEN_GT9XX_ZQL6019
 
 	  If unsure, say N.
 
+source "drivers/input/touchscreen/ft5x46/Kconfig"
+
 source "drivers/input/touchscreen/synaptics_dsx_force/Kconfig"
 
 endif
