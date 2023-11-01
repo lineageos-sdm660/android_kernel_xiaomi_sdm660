@@ -27,6 +27,10 @@ ifeq ($(CONFIG_ARCH_SDM660), y)
 include $(srctree)/techpack/audio/config/sdm660auto.conf
 export $(shell sed 's/=.*//' $(srctree)/techpack/audio/config/sdm660auto.conf)
 endif
+ifeq ($(CONFIG_MACH_XIAOMI_CLOVER), y)
+include $(srctree)/techpack/audio/config/xiaomi/cloverauto.conf
+export $(shell sed 's/=.*//' $(srctree)/techpack/audio/config/xiaomi/cloverauto.conf)
+endif
 ifeq ($(CONFIG_MACH_XIAOMI_JASON), y)
 include $(srctree)/techpack/audio/config/xiaomi/jasonauto.conf
 export $(shell sed 's/=.*//' $(srctree)/techpack/audio/config/xiaomi/jasonauto.conf)
@@ -91,6 +95,10 @@ endif
 ifeq ($(CONFIG_ARCH_SDM660), y)
 LINUXINCLUDE    += \
                 -include $(srctree)/techpack/audio/config/sdm660autoconf.h
+endif
+ifeq ($(CONFIG_MACH_XIAOMI_CLOVER), y)
+LINUXINCLUDE    += \
+                -include $(srctree)/techpack/audio/config/xiaomi/cloverautoconf.h
 endif
 ifeq ($(CONFIG_MACH_XIAOMI_JASON), y)
 LINUXINCLUDE    += \
