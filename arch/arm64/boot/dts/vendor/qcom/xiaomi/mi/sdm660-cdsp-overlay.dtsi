@@ -1,0 +1,4 @@
+/* SDM660 only, there is no CDSP on SDM636 */
+&cdsp_fw_mem {
+	reg = <0x0 0x94e00000 0x0 0x600000>;
+};

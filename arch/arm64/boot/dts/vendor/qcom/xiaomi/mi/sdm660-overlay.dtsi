@@ -506,10 +506,6 @@
 	reg = <0x0 0x94c00000 0x0 0x200000>;
 };
 
-&cdsp_fw_mem {
-	reg = <0x0 0x94e00000 0x0 0x600000>;
-};
-
 &wdog {
 	qcom,bark-time = <20000>;
 	qcom,pet-time = <15000>;
