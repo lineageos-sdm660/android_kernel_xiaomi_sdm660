@@ -1917,7 +1917,7 @@ endif
 
 config XIAOMI_SPK_ID
 	bool "Xiaomi Speaker ID"
-	depends on MACH_XIAOMI_PLATINA
+	depends on MACH_XIAOMI_NITROGEN || MACH_XIAOMI_PLATINA
 	default n
 	help
 	  Xiaomi Speaker ID platform driver
