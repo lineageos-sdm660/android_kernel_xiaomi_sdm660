@@ -2742,6 +2742,9 @@ static struct snd_soc_dai_link msm_mi2s_be_dai_links[] = {
 #ifdef CONFIG_SND_SOC_TFA9894
 		.codec_name = "tfa98xx.2-0034",
 		.codec_dai_name = "tfa98xx-aif-2-34",
+#elif defined(CONFIG_SND_SOC_TAS2559)
+		.codec_name = "tas2559.2-004c",
+		.codec_dai_name = "tas2559 ASI1",
 #else
 		.codec_name = "msm-stub-codec.1",
 		.codec_dai_name = "msm-stub-rx",

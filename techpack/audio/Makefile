@@ -39,6 +39,10 @@ ifeq ($(CONFIG_MACH_XIAOMI_LAVENDER), y)
 include $(srctree)/techpack/audio/config/xiaomi/lavenderauto.conf
 export $(shell sed 's/=.*//' $(srctree)/techpack/audio/config/xiaomi/lavenderauto.conf)
 endif
+ifeq ($(CONFIG_MACH_XIAOMI_NITROGEN), y)
+include $(srctree)/techpack/audio/config/xiaomi/nitrogenauto.conf
+export $(shell sed 's/=.*//' $(srctree)/techpack/audio/config/xiaomi/nitrogenauto.conf)
+endif
 ifeq ($(CONFIG_MACH_XIAOMI_PLATINA), y)
 include $(srctree)/techpack/audio/config/xiaomi/platinaauto.conf
 export $(shell sed 's/=.*//' $(srctree)/techpack/audio/config/xiaomi/platinaauto.conf)
@@ -107,6 +111,10 @@ endif
 ifeq ($(CONFIG_MACH_XIAOMI_LAVENDER), y)
 LINUXINCLUDE    += \
                 -include $(srctree)/techpack/audio/config/xiaomi/lavenderautoconf.h
+endif
+ifeq ($(CONFIG_MACH_XIAOMI_NITROGEN), y)
+LINUXINCLUDE    += \
+                -include $(srctree)/techpack/audio/config/xiaomi/nitrogenautoconf.h
 endif
 ifeq ($(CONFIG_MACH_XIAOMI_PLATINA), y)
 LINUXINCLUDE    += \
