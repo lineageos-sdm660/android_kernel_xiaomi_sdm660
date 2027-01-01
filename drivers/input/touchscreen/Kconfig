@@ -1383,6 +1383,25 @@ source "drivers/input/touchscreen/synaptics_tcm_d2t/Kconfig"
 
 source "drivers/input/touchscreen/synaptics_tcm_f7a/Kconfig"
 
+config TOUCHSCREEN_FOCALTECH_D9_D9P
+	bool "FocalTech FT5436 touchscreen for clover"
+	depends on I2C
+	help
+	  Say Y here if you have a clover with a FocalTech touchscreen.
+
+	  If unsure, say N.
+
+source "drivers/input/touchscreen/focaltech_d9_d9p/Kconfig"
+
+config TOUCHSCREEN_GT9XX_ZQL6019
+	bool "Goodix GT9XX touchscreen for Xiaomi Mi devices"
+	depends on I2C
+	help
+	  Say Y here if you have a Xiaomi Mi device with a Goodix GT9xx
+	  touchscreen.
+
+	  If unsure, say N.
+
 source "drivers/input/touchscreen/synaptics_dsx_force/Kconfig"
 
 endif
