@@ -74,6 +74,7 @@ static int tas2559_load_configuration(struct tas2559_priv *pTAS2559,
 #define	PPC_DRIVER_CRCCHK			0x00000200
 #define	PPC_DRIVER_CONFDEV			0x00000300
 #define	PPC_DRIVER_CFGDEV_NONCRC	0x00000101
+#define	PPC_DRIVER_MTPLLSRC			0x00000400
 
 static unsigned int p_tas2559_default_data[] = {
 	DevA, TAS2559_SAR_ADC2_REG, 0x05,/* enable SAR ADC */
@@ -1530,6 +1531,10 @@ static int fw_parse_configuration_data(struct tas2559_priv *pTAS2559,
 
 		pConfiguration->mnSamplingRate = fw_convert_number(pData);
 		pData += 4;
+
+		/* PLL source and its rate, not used */
+		if (pFirmware->mnDriverVersion >= PPC_DRIVER_MTPLLSRC)
+			pData += 5;
 
 		n = fw_parse_data(pTAS2559, pFirmware, &(pConfiguration->mData), pData);
 		pData += n;
