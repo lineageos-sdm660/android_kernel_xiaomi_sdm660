@@ -1,0 +1,4 @@
+#include "xiaomi-sdm660-common.dtsi"
+#include "mi/mi-sdm660-common.dtsi"
+#include "mi/sdm636-overlay.dtsi"
+#include "mi/nitrogen/nitrogen-sdm636.dtsi"
