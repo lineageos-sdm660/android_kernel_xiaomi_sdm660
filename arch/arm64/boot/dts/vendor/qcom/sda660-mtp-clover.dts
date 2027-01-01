@@ -1,0 +1,22 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * Mi Pad 4 Wi-Fi: SDA660, no cellular modem, so no IPA.
+ */
+
+#include "sdm660-mtp-clover.dts"
+
+/ {
+	model = "Qualcomm Technologies, Inc. SDA 660 PM660 + PM660L MTP, Clover";
+	compatible = "qcom,sda660-mtp", "qcom,sda660", "qcom,mtp";
+	qcom,msm-id = <324 0x0>;
+};
+
+&soc {
+	qcom,rmnet-ipa {
+		status = "disabled";
+	};
+};
+
+&ipa_hw {
+	status = "disabled";
+};

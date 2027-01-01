@@ -469,7 +469,7 @@ endif
 
 # The clover bootloader picks a generic QRD dtb if there is one
 ifeq ($(CONFIG_MACH_XIAOMI_CLOVER),y)
-dtb-y := sdm660-mtp-clover.dtb
+dtb-y := sda660-mtp-clover.dtb sdm660-mtp-clover.dtb
 endif
 
 always		:= $(dtb-y)
