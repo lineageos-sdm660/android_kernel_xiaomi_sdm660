@@ -57,6 +57,9 @@ enum {
 	HW_PLATFORM_SBC = 24,
 	HW_PLATFORM_C8 = 30,
 	HW_PLATFORM_HDK = 31,
+#ifdef CONFIG_MACH_XIAOMI_NITROGEN
+	HW_PLATFORM_E4_636 = 32,
+#endif
 #ifdef CONFIG_MACH_XIAOMI_PLATINA
 	HW_PLATFORM_D2T = 34,
 #endif
@@ -82,6 +85,9 @@ const char *hw_platform[] = {
 	[HW_PLATFORM_SBC] = "SBC",
 	[HW_PLATFORM_C8] = "Forte",
 	[HW_PLATFORM_HDK] = "HDK",
+#ifdef CONFIG_MACH_XIAOMI_NITROGEN
+	[HW_PLATFORM_E4_636] = "Forte",
+#endif
 #ifdef CONFIG_MACH_XIAOMI_PLATINA
 	[HW_PLATFORM_D2T] = "Forte",
 #endif
