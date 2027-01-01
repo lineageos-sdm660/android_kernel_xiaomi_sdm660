@@ -21,6 +21,12 @@ menu "Xiaomi board selection"
 		help
 		  Support for Mi boards
 
+	config MACH_XIAOMI_CLOVER
+		bool "Xiaomi clover board"
+		select MACH_XIAOMI
+		help
+		  Support for Xiaomi Mi Pad 4
+
 	config MACH_XIAOMI_JASON
 		bool "Xiaomi jason board"
 		select MACH_MI
