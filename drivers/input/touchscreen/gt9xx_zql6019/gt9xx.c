@@ -406,6 +406,8 @@ static inline u8 gtp_get_points(struct goodix_ts_data *ts,
 		points[i].id = coor_data[0];
 		points[i].x = coor_data[1] | (coor_data[2] << 8);
 		points[i].y = coor_data[3] | (coor_data[4] << 8);
+		if (ts->pdata->inverted_y)
+			points[i].y = ts->pdata->abs_size_y - points[i].y;
 
 		dev_dbg(&ts->client->dev, "[%d][%d %d]\n",
 			points[i].id, points[i].x, points[i].y);
@@ -1659,6 +1661,7 @@ static int gtp_parse_dt(struct device *dev,
 	if (pdata->resume_in_workqueue)
 		dev_info(dev, "resume-in-workqueue enabled\n");
 	pdata->check_lockdown = of_property_read_bool(np, "goodix,check-lockdown");
+	pdata->inverted_y = of_property_read_bool(np, "touchscreen-inverted-y");
 
 	of_property_read_u32(np, "goodix,power-off-sleep",
 			     &pdata->power_off_sleep);

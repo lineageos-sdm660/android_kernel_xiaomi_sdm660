@@ -100,6 +100,7 @@ struct goodix_ts_platform_data {
 	u32 auto_update_cfg;
 	bool check_lockdown;
 	u32 esd_protect;
+	bool inverted_y;
 	u32 power_off_sleep;
 	u32 resume_in_workqueue;
 	struct goodix_config_data config;
