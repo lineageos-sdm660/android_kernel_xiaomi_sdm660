@@ -33,6 +33,12 @@ menu "Xiaomi board selection"
 		help
 		  Support for Xiaomi Mi Note 3
 
+	config MACH_XIAOMI_NITROGEN
+		bool "Xiaomi nitrogen board"
+		select MACH_MI
+		help
+		  Support for Xiaomi Mi Max 3
+
 	config MACH_XIAOMI_PLATINA
 		bool "Xiaomi platina board"
 		select MACH_MI
