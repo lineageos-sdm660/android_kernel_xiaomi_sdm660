@@ -1356,7 +1356,7 @@ static int gtp_read_Color(struct i2c_client *client,struct goodix_ts_data *ts)
 		return ret;
 	}
 
-	if ((buf[2] != 0x31) || (buf[3] != 0x35))
+	if (ts->pdata->check_lockdown && ((buf[2] != 0x31) || (buf[3] != 0x35)))
 	{
 		dev_err(&ts->client->dev,"IC lockdown info error!buf[2] = %02x,buf[3] = %02x, Process reset guitar.",buf[2],buf[3]);
 		esd_buf[0] = 0x42;
@@ -1658,6 +1658,7 @@ static int gtp_parse_dt(struct device *dev,
 			     &pdata->resume_in_workqueue);
 	if (pdata->resume_in_workqueue)
 		dev_info(dev, "resume-in-workqueue enabled\n");
+	pdata->check_lockdown = of_property_read_bool(np, "goodix,check-lockdown");
 
 	of_property_read_u32(np, "goodix,power-off-sleep",
 			     &pdata->power_off_sleep);

@@ -98,6 +98,7 @@ struct goodix_ts_platform_data {
 	u32 slide_wakeup;
 	u32 auto_update;
 	u32 auto_update_cfg;
+	bool check_lockdown;
 	u32 esd_protect;
 	u32 power_off_sleep;
 	u32 resume_in_workqueue;
