@@ -37,7 +37,7 @@
 #include <linux/fcntl.h>
 #include <linux/uaccess.h>
 #include <linux/interrupt.h>
-#include <soc/qcom/socinfo.h>
+#include <linux/mfd/spk-id.h>
 #include "tas2559.h"
 #include "tas2559-core.h"
 #include "tas2560.h"
@@ -1053,7 +1053,7 @@ static int tas2559_i2c_probe(struct i2c_client *pClient,
 	struct tas2559_priv *pTAS2559;
 	int nResult;
 	unsigned int nValue = 0;
-	const char *fw_name;
+	struct device_node *spk_id;
 
 	dev_info(&pClient->dev, "%s enter\n", __func__);
 
@@ -1231,13 +1231,15 @@ static int tas2559_i2c_probe(struct i2c_client *pClient,
 	pTAS2559->mtimer.function = temperature_timer_func;
 	INIT_WORK(&pTAS2559->mtimerwork, timer_work_routine);
 
-	if (get_hw_version_platform() == HARDWARE_PLATFORM_CHIRON_S)
-		fw_name = TAS2559_S_FW_NAME;
+	spk_id = of_parse_phandle(pClient->dev.of_node, "ti,spk-id-pin", 0);
+	if (spk_id && spk_id_get_pin_3state(spk_id) == PIN_PULL_DOWN)
+		pTAS2559->mpFWName = TAS2559_GOER_FW_NAME;
 	else
-		fw_name = TAS2559_FW_NAME;
+		pTAS2559->mpFWName = TAS2559_AAC_FW_NAME;
+	of_node_put(spk_id);
 
-	dev_err(&pClient->dev, "Firmware file name is %s\n", fw_name);
-	nResult = request_firmware_nowait(THIS_MODULE, 1, fw_name,
+	dev_info(&pClient->dev, "Firmware file name is %s\n", pTAS2559->mpFWName);
+	nResult = request_firmware_nowait(THIS_MODULE, 1, pTAS2559->mpFWName,
 					  pTAS2559->dev, GFP_KERNEL, pTAS2559, tas2559_fw_ready);
 
 err:

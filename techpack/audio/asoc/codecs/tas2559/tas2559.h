@@ -291,8 +291,8 @@
 /* B100P0R31 - TAS2559_CLK_MISC_REG */
 #define	TAS2559_DSP_CLK_FROM_PLL		(0x1 << 5)
 
-#define	TAS2559_FW_NAME     "tas2559_uCDSP.bin"
-#define	TAS2559_S_FW_NAME   "tas2559_s_uCDSP.bin"
+#define	TAS2559_AAC_FW_NAME	"tas2559_uCDSP_aac.bin"
+#define	TAS2559_GOER_FW_NAME	"tas2559_uCDSP_goer.bin"
 
 #define	CHANNEL_LEFT				(0)
 #define	CHANNEL_RIGHT				(1)
@@ -515,6 +515,7 @@ struct tas2559_priv {
 	unsigned int mnErrCode;
 
 	unsigned int mnRestart;
+	const char *mpFWName;
 #ifdef CONFIG_TAS2559_CODEC
 	struct mutex codec_lock;
 #endif

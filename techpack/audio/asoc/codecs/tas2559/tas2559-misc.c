@@ -515,7 +515,7 @@ static ssize_t tas2559_file_write(struct file *file, const char *buf, size_t cou
 
 	case TIAUDIO_CMD_FW_RELOAD: {
 		if (count == 1) {
-			ret = request_firmware_nowait(THIS_MODULE, 1, TAS2559_FW_NAME,
+			ret = request_firmware_nowait(THIS_MODULE, 1, pTAS2559->mpFWName,
 						pTAS2559->dev, GFP_KERNEL, pTAS2559, tas2559_fw_ready);
 
 			if (g_logEnable)

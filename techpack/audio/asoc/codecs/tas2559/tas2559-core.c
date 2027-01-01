@@ -2501,7 +2501,7 @@ void tas2559_fw_ready(const struct firmware *pFW, void *pContext)
 
 	if (unlikely(!pFW) || unlikely(!pFW->data)) {
 		dev_err(pTAS2559->dev, "%s firmware is not loaded.\n",
-			TAS2559_FW_NAME);
+			pTAS2559->mpFWName);
 		goto end;
 	}
 
